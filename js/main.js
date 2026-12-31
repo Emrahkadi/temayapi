@@ -1,4 +1,4 @@
-/* ===== Tema Yapı Concept ===== */
+/* ===== Tema Yapı Sistemleri ===== */
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -18,7 +18,11 @@ $$("[data-tel]").forEach(a => {
   const ad = $("[data-ad]", a);
   if (ad && AYARLAR[a.dataset.tel + "Ad"]) ad.textContent = AYARLAR[a.dataset.tel + "Ad"];
 });
-$$("[data-wa]").forEach(a => { if (AYARLAR.whatsapp) a.href = "https://wa.me/" + intl(AYARLAR.whatsapp); else a.hidden = true; });
+$$("[data-wa]").forEach(a => {
+  if (!AYARLAR.whatsapp) { a.hidden = true; return; }
+  const urun = a.dataset.wa;
+  a.href = "https://wa.me/" + intl(AYARLAR.whatsapp) + (urun ? "?text=" + encodeURIComponent(`Merhaba, ${urun} için fiyat almak istiyorum.`) : "");
+});
 [["eposta", "a"], ["adres", "span"], ["saat", "span"]].forEach(([k, el]) => {
   const box = $(`[data-${k}]`), v = AYARLAR[k];
   if (!box) return;
@@ -72,67 +76,6 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-/* ---- Hero slayt ---- */
-const slides = $$(".hero__slide");
-const dots = $$("#heroDots button");
-let cur = 0, timer;
-function go(i) {
-  slides[cur].classList.remove("is-active"); dots[cur].classList.remove("is-active");
-  cur = (i + slides.length) % slides.length;
-  slides[cur].classList.add("is-active"); dots[cur].classList.add("is-active");
-}
-function auto() { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6500); }
-dots.forEach((d, i) => d.addEventListener("click", () => { go(i); auto(); }));
-if (slides.length) auto();
-
-/* ---- Projeler ---- */
-const DURUM = { tamamlandi: "Tamamlandı", devam: "Devam Ediyor", ornek: "Temsili Görsel" };
-const tagHtml = p => `<span class="tag ${p.durum === "tamamlandi" ? "" : "tag--devam"}">${DURUM[p.durum]}</span>`;
-const grid = $("#projectsGrid");
-function renderProjects(f) {
-  const list = PROJELER.filter(p => f === "all" || p.tur === f).slice(0, +grid.dataset.limit || undefined);
-  grid.innerHTML = list.map(p => `
-  <article class="project" data-i="${PROJELER.indexOf(p)}" tabindex="0" role="button" aria-label="${p.ad} detayları">
-    <img src="${p.img}" alt="${p.ad}" loading="lazy">
-    <div class="project__overlay">
-      ${tagHtml(p)}
-      <h3>${p.ad}</h3>
-      <div class="project__meta">${[p.yer, p.tur, p.yil].filter(Boolean).join(" · ")}</div>
-    </div>
-    <span class="project__more" aria-hidden="true">+</span>
-  </article>`).join("");
-}
-if (grid) {
-  $("#projectsNote").hidden = !PROJELER.some(p => p.durum === "ornek");
-  renderProjects("all");
-  $$("#filters button").forEach(b => b.addEventListener("click", () => {
-    $$("#filters button").forEach(x => x.classList.toggle("is-active", x === b));
-    renderProjects(b.dataset.filter);
-  }));
-  grid.addEventListener("click", e => { const c = e.target.closest(".project"); if (c) openProject(c.dataset.i); });
-  grid.addEventListener("keydown", e => { const c = e.target.closest(".project"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProject(c.dataset.i); } });
-  $$("[data-close]", $("#modal")).forEach(el => el.addEventListener("click", closeModal));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-}
-
-const modal = $("#modal");
-function openProject(i) {
-  const p = PROJELER[i];
-  $("#modalImg").src = p.img; $("#modalImg").alt = p.ad;
-  const tag = $("#modalTag");
-  tag.textContent = DURUM[p.durum]; tag.className = "tag" + (p.durum === "tamamlandi" ? "" : " tag--devam");
-  $("#modalTitle").textContent = p.ad;
-  $("#modalDesc").textContent = p.aciklama;
-  $("#modalFacts").innerHTML = [["Konum", p.yer], ["Tür", p.tur], ["İnşaat Alanı", p.alan], ["Birim", p.birim], ["Yıl", p.yil]]
-    .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-  modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-function closeModal() {
-  modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
 /* ---- Kaydırınca belirme ---- */
 const revObs = new IntersectionObserver(entries => {
   entries.forEach(e => {
@@ -155,3 +98,7 @@ if (form) form.addEventListener("submit", e => {
 });
 
 $("#year").textContent = new Date().getFullYear();
+
+/* ---- Videolar: biri başlayınca diğerleri durur ---- */
+const videos = $$("video");
+videos.forEach(v => v.addEventListener("play", () => videos.forEach(o => { if (o !== v) o.pause(); })));

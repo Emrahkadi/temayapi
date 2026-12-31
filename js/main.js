@@ -15,6 +15,8 @@ $$("[data-tel]").forEach(a => {
   a.href = "tel:+" + intl(no);
   const t = a.matches("[data-no]") ? a : $("[data-no]", a);
   if (t) t.textContent = no;
+  const ad = $("[data-ad]", a);
+  if (ad && AYARLAR[a.dataset.tel + "Ad"]) ad.textContent = AYARLAR[a.dataset.tel + "Ad"];
 });
 $$("[data-wa]").forEach(a => { if (AYARLAR.whatsapp) a.href = "https://wa.me/" + intl(AYARLAR.whatsapp); else a.hidden = true; });
 [["eposta", "a"], ["adres", "span"], ["saat", "span"]].forEach(([k, el]) => {

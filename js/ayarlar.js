@@ -1,8 +1,10 @@
 /* FİRMA BİLGİLERİ: boş bırakılan alan sitede görünmez.
    Telefonu 0 ile başlayarak yazın, örnek biçim: "0 (5xx) xxx xx xx" */
 const AYARLAR = {
-  telefon1: "",
+  telefon1: "0 (506) 112 90 34",
+  telefon1Ad: "Onur Yıldırım",
   telefon2: "",
+  telefon2Ad: "",
   whatsapp: "",
   eposta: "",
   adres: "",

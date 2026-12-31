@@ -260,6 +260,8 @@ body.is-ready .eyebrow.reveal-hero{transition-delay:0s}
 .product h2 a:hover{text-decoration:underline}
 .product .plinks{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
 .product .plinks a:first-child{color:var(--ink)}
+.footer__adres{padding-top:24px;font-size:14px;opacity:.85}
+.footer__adres a:hover{color:var(--gold)}
 .footer__urun{display:flex;flex-wrap:wrap;gap:10px 24px;padding:26px 0;font-size:14px;border-bottom:1px solid rgba(200,164,106,.15)}
 .footer__urun a{opacity:.8}
 .footer__urun a:hover{opacity:1;color:var(--gold)}

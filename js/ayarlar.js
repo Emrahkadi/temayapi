@@ -7,6 +7,6 @@ const AYARLAR = {
   telefon2Ad: "",
   whatsapp: "0 (506) 112 90 34",
   eposta: "",
-  adres: "",
+  adres: "Çınardere Mahallesi, Pelin Sokak No: 1, Pendik / İstanbul",
   saat: ""
 };

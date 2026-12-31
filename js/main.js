@@ -73,8 +73,14 @@ function onScroll() {
     if (r.bottom > 0 && r.top < innerHeight) band.style.transform = `translateY(${(r.top - innerHeight / 2) * -0.12}px)`;
   }
 }
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
+let waiting = false;
+function queueScroll() {
+  if (waiting) return;
+  waiting = true;
+  requestAnimationFrame(() => { waiting = false; onScroll(); });
+}
+window.addEventListener("scroll", queueScroll, { passive: true });
+queueScroll();
 
 /* ---- Kaydırınca belirme ---- */
 const revObs = new IntersectionObserver(entries => {

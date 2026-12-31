@@ -1,0 +1,24 @@
+# Tek adres: her sey www uzerinden
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^temayapiconcept\.com$ [NC]
+RewriteRule ^(.*)$ https://www.temayapiconcept.com/$1 [R=301,L]
+RewriteRule ^index\.html$ - [L]
+RewriteRule ^hizmetler\.html$ /urunler.html [R=301,L]
+RewriteRule ^projeler\.html$ /uygulamalar.html [R=301,L]
+
+# Gizli dosyalar kapali (.well-known SSL icin acik kalir)
+RewriteRule (^|/)\.(?!well-known) - [F]
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+<FilesMatch "\.(jpg|woff2|mp4|svg|css|js)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>

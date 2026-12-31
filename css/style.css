@@ -130,6 +130,7 @@ em{font-style:italic;color:var(--gold)}
 .logo__text{display:flex;flex-direction:column;line-height:1}
 .logo__text b{font-weight:700;font-size:19px;letter-spacing:.06em;white-space:nowrap}
 .logo__text small{font-size:9px;letter-spacing:.42em;color:var(--gold-2);margin-top:4px}
+.logo__text i{font-style:normal;font-size:11px;letter-spacing:.01em;margin-top:6px;opacity:.85;white-space:nowrap}
 .nav__links{display:flex;gap:30px;margin-left:auto}
 .nav__links a{font-size:13px;letter-spacing:.08em;text-transform:uppercase;position:relative;padding:6px 0;opacity:.85;transition:opacity .3s}
 .nav__links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}

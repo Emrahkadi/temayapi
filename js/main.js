@@ -21,16 +21,19 @@ $$("[data-tel]").forEach(a => {
 $$("[data-wa]").forEach(a => { if (AYARLAR.whatsapp) a.href = "https://wa.me/" + intl(AYARLAR.whatsapp); else a.hidden = true; });
 [["eposta", "a"], ["adres", "span"], ["saat", "span"]].forEach(([k, el]) => {
   const box = $(`[data-${k}]`), v = AYARLAR[k];
+  if (!box) return;
   box.hidden = !v;
   $(el, box).textContent = v;
   if (k === "eposta" && v) $(el, box).href = "mailto:" + v;
 });
-$("#contactForm").hidden = !AYARLAR.eposta;
-$("#contactSoon").hidden = !!(AYARLAR.telefon1 || AYARLAR.telefon2 || AYARLAR.whatsapp || AYARLAR.eposta);
+const form = $("#contactForm");
+if (form) form.hidden = !AYARLAR.eposta;
+if ($("#contactSoon")) $("#contactSoon").hidden = !!(AYARLAR.telefon1 || AYARLAR.telefon2 || AYARLAR.whatsapp || AYARLAR.eposta);
 
 /* ---- Açılış ---- */
 window.addEventListener("load", () => {
   const intro = $("#intro");
+  if (!intro) return;
   const wait = sessionStorage.getItem("introSeen") ? 300 : 2400;
   setTimeout(() => {
     intro.classList.add("is-done");
@@ -69,17 +72,6 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-/* Bulunulan bölümü menüde işaretle */
-const sections = $$("main section[id]");
-const navObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      $$("#navLinks a").forEach(a => a.classList.toggle("is-current", a.getAttribute("href") === "#" + e.target.id));
-    }
-  });
-}, { rootMargin: "-45% 0px -50% 0px" });
-sections.forEach(s => navObs.observe(s));
-
 /* ---- Hero slayt ---- */
 const slides = $$(".hero__slide");
 const dots = $$("#heroDots button");
@@ -91,15 +83,16 @@ function go(i) {
 }
 function auto() { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6500); }
 dots.forEach((d, i) => d.addEventListener("click", () => { go(i); auto(); }));
-auto();
+if (slides.length) auto();
 
 /* ---- Projeler ---- */
 const DURUM = { tamamlandi: "Tamamlandı", devam: "Devam Ediyor", ornek: "Temsili Görsel" };
 const tagHtml = p => `<span class="tag ${p.durum === "tamamlandi" ? "" : "tag--devam"}">${DURUM[p.durum]}</span>`;
-$("#projectsNote").hidden = !PROJELER.some(p => p.durum === "ornek");
 const grid = $("#projectsGrid");
-grid.innerHTML = PROJELER.map((p, i) => `
-  <article class="project reveal" data-tur="${p.tur}" data-i="${i}" tabindex="0" role="button" aria-label="${p.ad} detayları">
+function renderProjects(f) {
+  const list = PROJELER.filter(p => f === "all" || p.tur === f).slice(0, +grid.dataset.limit || undefined);
+  grid.innerHTML = list.map(p => `
+  <article class="project" data-i="${PROJELER.indexOf(p)}" tabindex="0" role="button" aria-label="${p.ad} detayları">
     <img src="${p.img}" alt="${p.ad}" loading="lazy">
     <div class="project__overlay">
       ${tagHtml(p)}
@@ -108,12 +101,19 @@ grid.innerHTML = PROJELER.map((p, i) => `
     </div>
     <span class="project__more" aria-hidden="true">+</span>
   </article>`).join("");
-
-$$("#filters button").forEach(b => b.addEventListener("click", () => {
-  $$("#filters button").forEach(x => x.classList.toggle("is-active", x === b));
-  const f = b.dataset.filter;
-  $$(".project").forEach(p => p.classList.toggle("is-hidden", f !== "all" && p.dataset.tur !== f));
-}));
+}
+if (grid) {
+  $("#projectsNote").hidden = !PROJELER.some(p => p.durum === "ornek");
+  renderProjects("all");
+  $$("#filters button").forEach(b => b.addEventListener("click", () => {
+    $$("#filters button").forEach(x => x.classList.toggle("is-active", x === b));
+    renderProjects(b.dataset.filter);
+  }));
+  grid.addEventListener("click", e => { const c = e.target.closest(".project"); if (c) openProject(c.dataset.i); });
+  grid.addEventListener("keydown", e => { const c = e.target.closest(".project"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProject(c.dataset.i); } });
+  $$("[data-close]", $("#modal")).forEach(el => el.addEventListener("click", closeModal));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+}
 
 const modal = $("#modal");
 function openProject(i) {
@@ -132,10 +132,6 @@ function closeModal() {
   modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
-grid.addEventListener("click", e => { const c = e.target.closest(".project"); if (c) openProject(c.dataset.i); });
-grid.addEventListener("keydown", e => { const c = e.target.closest(".project"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProject(c.dataset.i); } });
-$$("[data-close]", modal).forEach(el => el.addEventListener("click", closeModal));
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
 /* ---- Kaydırınca belirme ---- */
 const revObs = new IntersectionObserver(entries => {
@@ -151,7 +147,7 @@ const revObs = new IntersectionObserver(entries => {
 $$(".reveal").forEach(el => revObs.observe(el));
 
 /* ---- Form: e-posta uygulamasında açar ---- */
-$("#contactForm").addEventListener("submit", e => {
+if (form) form.addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const body = `Ad Soyad: ${f.get("ad")}\nTelefon: ${f.get("tel")}\nHizmet: ${f.get("hizmet")}\n\n${f.get("mesaj")}`;

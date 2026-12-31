@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projeler | Tema Yapı Concept</title>
+<meta name="description" content="Tema Yapı Concept projeleri.">
+<meta property="og:title" content="Projeler | Tema Yapı Concept">
+<meta property="og:description" content="Konut, villa, ticari yapı ve kentsel dönüşüm projeleri.">
+<meta property="og:image" content="https://www.temayapiconcept.com/img/hero-1.jpg">
+<meta property="og:type" content="website">
+<!-- Gerçek bilgiler girilince bu satırı silin: Google taslağı listelemesin diye -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0e10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+
+<!-- ===== MENÜ ===== -->
+<header class="nav" id="nav">
+  <a href="index.html" class="logo" aria-label="Tema Yapı Concept ana sayfa">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 110 L10 40 L60 10 L110 40 L110 110 Z M35 110 L35 60 L85 60 L85 110 M30 40 L90 40 M60 40 L60 60"/></svg>
+    <span class="logo__text"><b>TEMA</b><small>YAPI CONCEPT</small></span>
+  </a>
+  <nav class="nav__links" id="navLinks">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="hizmetler.html">Hizmetler</a>
+    <a href="projeler.html" class="is-current" aria-current="page">Projeler</a>
+    <a href="iletisim.html">İletişim</a>
+  </nav>
+  <button class="nav__burger" id="burger" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main>
+<section class="pagehead" style="background-image:url(img/proje-1.jpg)">
+  <div class="pagehead__in">
+    <h1>Projeler</h1>
+    <p>Konut, villa ve ticari yapılar</p>
+  </div>
+</section>
+<section class="projects section" id="projeler">
+  <div class="section__head section__head--row">
+    <div>
+      <p class="eyebrow reveal">Projelerimiz</p>
+      <h2 class="title reveal">Yaşam alanları, <em>yeni yapılar</em>.</h2>
+    </div>
+    <div class="filters reveal" id="filters" role="tablist">
+      <button class="is-active" data-filter="all">Tümü</button>
+      <button data-filter="Konut">Konut</button>
+      <button data-filter="Villa">Villa</button>
+      <button data-filter="Ticari">Ticari</button>
+    </div>
+  </div>
+  <div class="projects__grid" id="projectsGrid"></div>
+  <p class="projects__note" id="projectsNote" hidden>Görseller temsilidir. Proje bilgilerimiz yakında eklenecektir.</p>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer__top">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 110 L10 40 L60 10 L110 40 L110 110 Z M35 110 L35 60 L85 60 L85 110 M30 40 L90 40 M60 40 L60 60"/></svg>
+      <span class="logo__text"><b>TEMA</b><small>YAPI CONCEPT</small></span>
+    </a>
+    <nav>
+      <a href="hakkimizda.html">Hakkımızda</a>
+      <a href="hizmetler.html">Hizmetler</a>
+      <a href="projeler.html">Projeler</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+  </div>
+  <div class="footer__bottom">
+    <span>© <span id="year">2026</span> Tema Yapı Concept. Tüm hakları saklıdır.</span>
+    <a href="iletisim.html" data-tel="telefon1" data-no></a>
+  </div>
+</footer>
+
+<!-- Sabit arama / WhatsApp düğmeleri -->
+<div class="float">
+  <a href="iletisim.html" data-wa target="_blank" rel="noopener" class="float__btn float__btn--wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+  <a href="iletisim.html" data-tel="telefon1" class="float__btn float__btn--tel" aria-label="Ara"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+</div>
+
+<!-- Proje detay penceresi -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" data-close aria-label="Kapat">×</button>
+    <img id="modalImg" alt="">
+    <div class="modal__body">
+      <span class="tag" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <dl id="modalFacts"></dl>
+      <a href="iletisim.html" class="btn btn--gold" data-close>Bu proje hakkında bilgi alın</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/ayarlar.js?v=4"></script>
+<script src="js/main.js?v=4"></script>
+</body>
+</html>

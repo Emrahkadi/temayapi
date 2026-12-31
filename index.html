@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body class="is-loading">
 
@@ -40,27 +40,21 @@
 
 <!-- ===== MENÜ ===== -->
 <header class="nav" id="nav">
-  <a href="#anasayfa" class="logo" aria-label="Tema Yapı Concept ana sayfa">
+  <a href="index.html" class="logo" aria-label="Tema Yapı Concept ana sayfa">
     <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 110 L10 40 L60 10 L110 40 L110 110 Z M35 110 L35 60 L85 60 L85 110 M30 40 L90 40 M60 40 L60 60"/></svg>
     <span class="logo__text"><b>TEMA</b><small>YAPI CONCEPT</small></span>
   </a>
   <nav class="nav__links" id="navLinks">
-    <a href="#anasayfa">Ana Sayfa</a>
-    <a href="#hakkimizda">Hakkımızda</a>
-    <a href="#hizmetler">Hizmetler</a>
-    <a href="#projeler">Projeler</a>
-    <a href="#surec">Süreç</a>
-    <a href="#iletisim">İletişim</a>
+    <a href="index.html" class="is-current" aria-current="page">Ana Sayfa</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="hizmetler.html">Hizmetler</a>
+    <a href="projeler.html">Projeler</a>
+    <a href="iletisim.html">İletişim</a>
   </nav>
-  <a href="#iletisim" data-tel="telefon1" class="nav__call">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-    <span data-no></span>
-  </a>
   <button class="nav__burger" id="burger" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
 </header>
 
 <main>
-<!-- ===== HERO ===== -->
 <section class="hero" id="anasayfa">
   <div class="hero__slides">
     <div class="hero__slide is-active" style="background-image:url(img/hero-1.jpg)"></div>
@@ -77,8 +71,8 @@
     </h1>
     <p class="hero__lead reveal-hero">Konuttan villaya, ticari yapılardan kentsel dönüşüme; her projede kalite, zamanında teslim ve şeffaflık.</p>
     <div class="hero__cta reveal-hero">
-      <a href="#projeler" class="btn btn--gold">Projelerimiz</a>
-      <a href="#iletisim" class="btn btn--ghost">Bize Ulaşın</a>
+      <a href="projeler.html" class="btn btn--gold">Projelerimiz</a>
+      <a href="iletisim.html" class="btn btn--ghost">Bize Ulaşın</a>
     </div>
   </div>
   <div class="hero__dots" id="heroDots">
@@ -86,11 +80,10 @@
     <button aria-label="Görsel 2"></button>
     <button aria-label="Görsel 3"></button>
   </div>
-  <a href="#hakkimizda" class="hero__scroll" aria-label="Aşağı kaydır"><span></span></a>
+  <a href="#tanitim" class="hero__scroll" aria-label="Aşağı kaydır"><span></span></a>
 </section>
 
-<!-- ===== HAKKIMIZDA ===== -->
-<section class="about section" id="hakkimizda">
+<section class="about section" id="tanitim">
   <div class="about__media reveal">
     <img src="img/hakkimizda.jpg" alt="Mimari proje çizimi üzerinde çalışan mühendis" loading="lazy">
   </div>
@@ -98,176 +91,54 @@
     <p class="eyebrow reveal">Hakkımızda</p>
     <h2 class="title reveal">Her yapıda <em>güven</em>,<br>her detayda özen.</h2>
     <p class="reveal">Tema Yapı Concept, konut, villa ve ticari yapı projelerini arsa aşamasından anahtar teslimine kadar tek elden yürüten bir müteahhitlik firmasıdır.</p>
-    <p class="reveal">Depreme dayanıklı yapı tekniğini, kaliteli malzemeyi ve modern mimariyi bir araya getirmeyi hedefliyoruz.</p>
-    <ul class="checks reveal">
-      <li>Deprem yönetmeliğine tam uyumlu statik proje</li>
-      <li>Kat karşılığı ve kentsel dönüşüm</li>
-      <li>Şeffaf maliyet ve iş programı</li>
-      <li>Anahtar teslim uygulama</li>
-    </ul>
+    <p class="more reveal"><a href="hakkimizda.html" class="btn btn--dark">Hakkımızda</a></p>
   </div>
 </section>
 
-<!-- ===== HİZMETLER ===== -->
-<section class="services section" id="hizmetler">
-  <div class="section__head">
-    <p class="eyebrow reveal">Hizmetlerimiz</p>
-    <h2 class="title reveal">Arsadan anahtara <em>tek elden</em>.</h2>
-  </div>
-  <div class="services__grid">
-    <article class="service reveal">
-      <span class="service__no">01</span>
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42V18L24 6l18 12v24M16 42V26h16v16M6 42h36"/></svg>
-      <h3>Konut Projeleri</h3>
-      <p>Modern mimariye sahip, sosyal donatılı site ve apartman projeleri.</p>
-    </article>
-    <article class="service reveal">
-      <span class="service__no">02</span>
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42h40M8 42V22h14v20M22 42V12h18v30M28 18h6M28 24h6M28 30h6M12 28h6M12 34h6"/></svg>
-      <h3>Villa &amp; Müstakil</h3>
-      <p>Size özel tasarlanan, havuzlu ve bahçeli lüks villa uygulamaları.</p>
-    </article>
-    <article class="service reveal">
-      <span class="service__no">03</span>
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V8h20v34M28 18h12v24M4 42h40M14 14h8M14 20h8M14 26h8M14 32h8M33 24h3M33 30h3"/></svg>
-      <h3>Ticari Yapılar</h3>
-      <p>Ofis, mağaza ve karma kullanımlı ticari yapıların anahtar teslim inşaatı.</p>
-    </article>
-    <article class="service reveal">
-      <span class="service__no">04</span>
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a18 18 0 1 0 18 18M42 6v10H32M24 16v8l6 4"/></svg>
-      <h3>Kentsel Dönüşüm</h3>
-      <p>Riskli yapıların yenilenmesinde kat karşılığı ve hak sahibi süreç yönetimi.</p>
-    </article>
-    <article class="service reveal">
-      <span class="service__no">05</span>
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l6-2L38 14l-4-4L10 34zM30 14l4 4M6 44h36"/></svg>
-      <h3>Proje &amp; Tasarım</h3>
-      <p>Mimari, statik, mekanik ve elektrik projelerin hazırlanması ve ruhsat işlemleri.</p>
-    </article>
-    <article class="service reveal">
-      <span class="service__no">06</span>
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20h36v22H6zM14 20v-6a10 10 0 0 1 20 0v6M24 28v6"/></svg>
-      <h3>Tadilat &amp; Güçlendirme</h3>
-      <p>Mevcut yapılarda güçlendirme, renovasyon ve iç mekân uygulamaları.</p>
-    </article>
-  </div>
-</section>
-
-<!-- ===== PROJELER ===== -->
-<section class="projects section" id="projeler">
+<section class="projects section">
   <div class="section__head section__head--row">
     <div>
       <p class="eyebrow reveal">Projelerimiz</p>
       <h2 class="title reveal">Yaşam alanları, <em>yeni yapılar</em>.</h2>
     </div>
-    <div class="filters reveal" id="filters" role="tablist">
-      <button class="is-active" data-filter="all">Tümü</button>
-      <button data-filter="Konut">Konut</button>
-      <button data-filter="Villa">Villa</button>
-      <button data-filter="Ticari">Ticari</button>
-    </div>
   </div>
-  <div class="projects__grid" id="projectsGrid"></div>
+  <div class="projects__grid" id="projectsGrid" data-limit="4"></div>
   <p class="projects__note" id="projectsNote" hidden>Görseller temsilidir. Proje bilgilerimiz yakında eklenecektir.</p>
+  <p class="more reveal"><a href="projeler.html" class="btn btn--dark">Tüm Projeler</a></p>
 </section>
 
-<!-- ===== BANT ===== -->
 <section class="band">
   <div class="band__bg" style="background-image:url(img/santiye-3.jpg)"></div>
   <div class="band__content reveal">
     <h2>Hayalinizdeki yapı için<br><em>ilk adımı</em> birlikte atalım.</h2>
-    <a href="#iletisim" data-tel="telefon1" class="btn btn--gold">Hemen Arayın</a>
+    <a href="iletisim.html" data-tel="telefon1" class="btn btn--gold">Hemen Arayın</a>
   </div>
-</section>
-
-<!-- ===== SÜREÇ ===== -->
-<section class="process section" id="surec">
-  <div class="section__head">
-    <p class="eyebrow reveal">Çalışma Sürecimiz</p>
-    <h2 class="title reveal">Dört adımda <em>anahtar teslim</em>.</h2>
-  </div>
-  <ol class="process__list">
-    <li class="reveal"><span>01</span><h3>Keşif &amp; Analiz</h3><p>Arsa, imar durumu ve ihtiyaçlarınızı yerinde inceleriz.</p></li>
-    <li class="reveal"><span>02</span><h3>Tasarım &amp; Ruhsat</h3><p>Projeyi çizer, maliyeti çıkarır, ruhsatı alırız.</p></li>
-    <li class="reveal"><span>03</span><h3>İnşaat</h3><p>İş programına bağlı kalarak inşa ederiz.</p></li>
-    <li class="reveal"><span>04</span><h3>Teslim &amp; Destek</h3><p>İskânı alır, anahtarı teslim ederiz.</p></li>
-  </ol>
-</section>
-
-<!-- ===== İLETİŞİM ===== -->
-<section class="contact section" id="iletisim">
-  <div class="contact__info">
-    <p class="eyebrow reveal">İletişim</p>
-    <h2 class="title reveal">Projenizi <em>konuşalım</em>.</h2>
-    <p class="reveal">Projeniz ve fiyat teklifi için bizimle iletişime geçin.</p>
-
-    <a class="phone reveal" href="#iletisim" data-tel="telefon1">
-      <span class="phone__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
-      <span><small data-ad>Telefon</small><b data-no></b></span>
-    </a>
-    <a class="phone reveal" href="#iletisim" data-tel="telefon2">
-      <span class="phone__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
-      <span><small data-ad>Telefon</small><b data-no></b></span>
-    </a>
-    <a class="phone reveal" href="#iletisim" data-wa target="_blank" rel="noopener">
-      <span class="phone__icon phone__icon--wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
-      <span><small>WhatsApp</small><b>Mesaj Gönderin</b></span>
-    </a>
-
-    <p class="contact__soon" id="contactSoon" hidden>İletişim bilgilerimiz çok yakında burada olacak.</p>
-
-    <div class="contact__meta reveal">
-      <div data-eposta><small>E-posta</small><a href="#iletisim"></a></div>
-      <div data-adres><small>Adres</small><span></span></div>
-      <div data-saat><small>Çalışma Saatleri</small><span></span></div>
-    </div>
-  </div>
-
-  <form class="contact__form reveal" id="contactForm">
-    <h3>Teklif İsteyin</h3>
-    <label><span>Ad Soyad</span><input name="ad" required autocomplete="name"></label>
-    <label><span>Telefon</span><input name="tel" type="tel" required autocomplete="tel"></label>
-    <label><span>İlgilendiğiniz Hizmet</span>
-      <select name="hizmet">
-        <option>Konut Projeleri</option>
-        <option>Villa &amp; Müstakil</option>
-        <option>Ticari Yapılar</option>
-        <option>Kentsel Dönüşüm</option>
-        <option>Proje &amp; Tasarım</option>
-        <option>Tadilat &amp; Güçlendirme</option>
-      </select>
-    </label>
-    <label><span>Mesajınız</span><textarea name="mesaj" rows="4"></textarea></label>
-    <button type="submit" class="btn btn--gold btn--block">Gönder</button>
-    <p class="form__note">Gönder'e bastığınızda mesajınız e-posta uygulamanızda hazır açılır.</p>
-  </form>
 </section>
 </main>
 
 <footer class="footer">
   <div class="footer__top">
-    <a href="#anasayfa" class="logo">
+    <a href="index.html" class="logo">
       <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 110 L10 40 L60 10 L110 40 L110 110 Z M35 110 L35 60 L85 60 L85 110 M30 40 L90 40 M60 40 L60 60"/></svg>
       <span class="logo__text"><b>TEMA</b><small>YAPI CONCEPT</small></span>
     </a>
     <nav>
-      <a href="#hakkimizda">Hakkımızda</a>
-      <a href="#hizmetler">Hizmetler</a>
-      <a href="#projeler">Projeler</a>
-      <a href="#iletisim">İletişim</a>
+      <a href="hakkimizda.html">Hakkımızda</a>
+      <a href="hizmetler.html">Hizmetler</a>
+      <a href="projeler.html">Projeler</a>
+      <a href="iletisim.html">İletişim</a>
     </nav>
   </div>
   <div class="footer__bottom">
     <span>© <span id="year">2026</span> Tema Yapı Concept. Tüm hakları saklıdır.</span>
-    <a href="#iletisim" data-tel="telefon1" data-no></a>
+    <a href="iletisim.html" data-tel="telefon1" data-no></a>
   </div>
 </footer>
 
 <!-- Sabit arama / WhatsApp düğmeleri -->
 <div class="float">
-  <a href="#iletisim" data-wa target="_blank" rel="noopener" class="float__btn float__btn--wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
-  <a href="#iletisim" data-tel="telefon1" class="float__btn float__btn--tel" aria-label="Ara"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+  <a href="iletisim.html" data-wa target="_blank" rel="noopener" class="float__btn float__btn--wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+  <a href="iletisim.html" data-tel="telefon1" class="float__btn float__btn--tel" aria-label="Ara"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
 </div>
 
 <!-- Proje detay penceresi -->
@@ -281,12 +152,12 @@
       <h3 id="modalTitle"></h3>
       <p id="modalDesc"></p>
       <dl id="modalFacts"></dl>
-      <a href="#iletisim" class="btn btn--gold" data-close>Bu proje hakkında bilgi alın</a>
+      <a href="iletisim.html" class="btn btn--gold" data-close>Bu proje hakkında bilgi alın</a>
     </div>
   </div>
 </div>
 
-<script src="js/ayarlar.js?v=3"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/ayarlar.js?v=4"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>

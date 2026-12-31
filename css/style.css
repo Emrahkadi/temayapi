@@ -223,6 +223,7 @@ body.is-ready .eyebrow.reveal-hero{transition-delay:0s}
 .cmp thead th{background:var(--ink);color:var(--paper);font-weight:600}
 .cmp a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .ptext--wide{max-width:760px}
+.ptext .ilce{list-style:none;padding:0;columns:4 150px;column-gap:24px}
 
 /* Ürünler */
 .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}

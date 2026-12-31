@@ -267,6 +267,11 @@ body.is-ready .eyebrow.reveal-hero{transition-delay:0s}
 .footer__urun a{opacity:.8}
 .footer__urun a:hover{opacity:1;color:var(--gold)}
 
+.harita{display:block;width:100%;height:440px;border:0;background:#ddd6c9}
+.ptext .harita{height:360px;margin:16px 0}
+.pbody--alt{margin-top:60px}
+.cmp--dar{min-width:0;margin-bottom:16px}
+
 /* Fotoğraf galerisi */
 .section--koyu{background:var(--ink)}
 .section--koyu .title{color:var(--paper);margin-bottom:0}

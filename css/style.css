@@ -382,3 +382,13 @@ body.is-ready .eyebrow.reveal-hero{transition-delay:0s}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
 }
+
+/* Dome öne çıkan bölüm ve örnek fotoğraflar */
+.section--koyu .section__head p{color:var(--paper);opacity:.8;margin-top:14px}
+.section--koyu .btns{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px}
+.ornek__bas{margin-top:70px}
+.ornek{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ornek img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
+.ornek figcaption{padding-top:12px;font-size:15px}
+.ornek b{display:block;color:var(--ink)}
+@media (max-width:760px){.ornek{grid-template-columns:1fr;gap:26px}}

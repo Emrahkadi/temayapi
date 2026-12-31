@@ -5,7 +5,7 @@ const AYARLAR = {
   telefon1Ad: "Onur Yıldırım",
   telefon2: "",
   telefon2Ad: "",
-  whatsapp: "",
+  whatsapp: "0 (506) 112 90 34",
   eposta: "",
   adres: "",
   saat: ""

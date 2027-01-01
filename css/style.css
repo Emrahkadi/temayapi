@@ -254,7 +254,7 @@ body.is-ready .eyebrow.reveal-hero{transition-delay:0s}
 .ptext h2:first-child{margin-top:0}
 .ptext p,.ptext li{color:#4a4a4a}
 .ptext p+p{margin-top:12px}
-.ptext ul{padding-left:20px}
+.ptext ul,.ptext ol{padding-left:20px}
 .ptext .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .ptext .btns .btn--gold{color:var(--ink)}
 .ptext .btns .btn--dark{color:var(--paper)}
@@ -444,3 +444,4 @@ body.is-ready .eyebrow.reveal-hero{transition-delay:0s}
 @keyframes destekGir{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){.destek *{animation:none!important;transition:none!important}}
 @media (max-width:760px){.destek__kart{width:min(320px,calc(100vw - 104px))}}
+.ptext ul+p,.ptext ol+p{margin-top:14px}

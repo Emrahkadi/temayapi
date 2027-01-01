@@ -108,3 +108,17 @@ $("#year").textContent = new Date().getFullYear();
 /* ---- Videolar: biri başlayınca diğerleri durur ---- */
 const videos = $$("video");
 videos.forEach(v => v.addEventListener("play", () => videos.forEach(o => { if (o !== v) o.pause(); })));
+
+/* ---- Canlı destek (tawk.to): sayfa açıldıktan sonra yüklenir, sol altta durur ---- */
+if (AYARLAR.tawk) window.addEventListener("load", () => setTimeout(() => {
+  const yer = { position: "bl", xOffset: 18, yOffset: 20 };
+  window.Tawk_API = window.Tawk_API || {};
+  Tawk_API.customStyle = { visibility: { desktop: yer, mobile: yer } };
+  window.Tawk_LoadStart = new Date();
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://embed.tawk.to/" + AYARLAR.tawk;
+  s.charset = "UTF-8";
+  s.setAttribute("crossorigin", "*");
+  document.head.appendChild(s);
+}, 2500));

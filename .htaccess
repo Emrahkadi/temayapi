@@ -20,7 +20,7 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
-Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://*.tawk.to; style-src 'self' 'unsafe-inline' https://*.tawk.to https://fonts.googleapis.com; img-src 'self' data: blob: https://*.tawk.to https://cdn.jsdelivr.net https://tawk.link; font-src 'self' https://*.tawk.to https://fonts.gstatic.com; media-src 'self' https://*.tawk.to; connect-src 'self' https://*.tawk.to wss://*.tawk.to; frame-src https://*.tawk.to https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tawk.to; frame-ancestors 'self'; upgrade-insecure-requests"
 <FilesMatch "\.(jpg|webp|woff2|mp4|svg|css|js)$">
 Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>

@@ -423,3 +423,24 @@ body.is-ready .eyebrow.reveal-hero{transition-delay:0s}
   .hero__cta .btn--ghost{grid-column:1/-1}
   .hero__scroll{display:none}
 }
+
+/* ===== Canlı destek ===== */
+.destek{position:fixed;left:18px;bottom:22px;z-index:89}
+.destek[hidden],.destek [hidden]{display:none}
+.destek button{font:inherit;cursor:pointer}
+.destek .destek__ac{position:relative;display:flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border-radius:28px;border:1px solid var(--gold);background:var(--ink);color:var(--paper);box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .3s;animation:destekGir .6s var(--ease-out)}
+.destek__ac:hover{transform:translateY(-2px)}
+.destek__ac svg{width:24px;height:24px;fill:var(--gold)}
+.destek__ac span{font-size:14px;font-weight:600}
+.destek__ac b{position:absolute;top:-6px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#c62828;color:#fff;font-size:12px;line-height:22px;text-align:center}
+.destek__kart{position:absolute;left:0;bottom:70px;width:min(320px,calc(100vw - 36px));padding:24px 22px 22px;background:var(--ink);color:var(--paper);border:1px solid rgba(245,241,234,.16);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.38);animation:destekGir .45s var(--ease-out)}
+.destek__kart small{font-size:13px;color:var(--gold-2)}
+.destek__kart h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;margin:6px 0 8px}
+.destek__kart p{font-size:14px;line-height:1.55;margin:0 0 16px;opacity:.85}
+.destek .destek__sec{display:block;width:100%;min-height:44px;margin-top:8px;padding:10px 16px;text-align:left;font-size:14px;color:var(--paper);background:rgba(245,241,234,.07);border:1px solid rgba(245,241,234,.22);border-radius:10px;transition:background .25s,color .25s}
+.destek .destek__sec:hover{background:var(--gold);color:var(--ink)}
+.destek .destek__kapat{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:24px;line-height:1}
+.destek button:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+@keyframes destekGir{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.destek *{animation:none!important;transition:none!important}}
+@media (max-width:760px){.destek__kart{width:min(320px,calc(100vw - 104px))}}

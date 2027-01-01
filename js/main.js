@@ -109,11 +109,59 @@ $("#year").textContent = new Date().getFullYear();
 const videos = $$("video");
 videos.forEach(v => v.addEventListener("play", () => videos.forEach(o => { if (o !== v) o.pause(); })));
 
-/* ---- Canlı destek (tawk.to): sayfa açıldıktan sonra yüklenir, sol altta durur ---- */
+/* ---- Canlı destek (tawk.to): sitenin kendi düğmesi ve karşılama kutusu, sohbeti açar ---- */
 if (AYARLAR.tawk) window.addEventListener("load", () => setTimeout(() => {
   const yer = { position: "bl", xOffset: 18, yOffset: 20 };
-  window.Tawk_API = window.Tawk_API || {};
-  Tawk_API.customStyle = { visibility: { desktop: yer, mobile: yer } };
+  const T = window.Tawk_API = window.Tawk_API || {};
+  T.customStyle = { visibility: { desktop: yer, mobile: yer } };
+
+  const kutu = document.createElement("div");
+  kutu.className = "destek";
+  kutu.innerHTML = `
+    <div class="destek__kart" id="destekKart" role="dialog" aria-label="Canlı destek" hidden>
+      <button class="destek__kapat" type="button" aria-label="Kapat">&times;</button>
+      <small>Tema Yapı Sistemleri</small>
+      <h3>Merhaba, hoş geldiniz</h3>
+      <p>Fanus dome, fanus tünel ve diğer sistemlerimiz için size yardımcı olalım.</p>
+      <button class="destek__sec" type="button" data-konu="fiyat-almak-istiyor">Fiyat almak istiyorum</button>
+      <button class="destek__sec" type="button" data-konu="ucretsiz-kesif-istiyor">Ücretsiz keşif istiyorum</button>
+      <button class="destek__sec" type="button" data-konu="soru-sormak-istiyor">Bir sorum var</button>
+    </div>
+    <button class="destek__ac" type="button" aria-expanded="false" aria-controls="destekKart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></svg>
+      <span>Canlı Destek</span><b hidden></b>
+    </button>`;
+  const kart = $(".destek__kart", kutu), ac = $(".destek__ac", kutu), rozet = $("b", ac);
+  const kartGoster = v => { kart.hidden = !v; ac.setAttribute("aria-expanded", v); };
+  const sohbetAc = () => { kartGoster(false); rozet.hidden = true; kutu.hidden = true; T.showWidget(); T.maximize(); };
+  let konustu = false;
+
+  ac.addEventListener("click", () => konustu || !rozet.hidden ? sohbetAc() : kartGoster(kart.hidden));
+  $(".destek__kapat", kutu).addEventListener("click", () => { kartGoster(false); ac.focus(); });
+  kutu.addEventListener("keydown", e => { if (e.key === "Escape") { kartGoster(false); ac.focus(); } });
+  $$(".destek__sec", kutu).forEach(b => b.addEventListener("click", () => {
+    /* Seçilen konu tawk.to'ya olay olarak bildirilir */
+    T.addEvent(b.dataset.konu, { sayfa: location.pathname }, () => {});
+    sohbetAc();
+  }));
+
+  T.onLoad = () => {
+    if (T.isChatMaximized()) kutu.hidden = true; else T.hideWidget();
+    konustu = T.isChatOngoing();
+    document.body.appendChild(kutu);
+    /* Bilgisayarda karşılama kutusu oturumda bir kez kendiliğinden açılır */
+    if (innerWidth > 760 && !konustu && !sessionStorage.getItem("destekGoruldu")) setTimeout(() => {
+      if (!kutu.hidden) kartGoster(true);
+      sessionStorage.setItem("destekGoruldu", "1");
+    }, 4000);
+  };
+  T.onChatMaximized = () => { kutu.hidden = true; };
+  T.onChatMinimized = () => { T.hideWidget(); kutu.hidden = false; };
+  T.onChatStarted = () => { konustu = true; };
+  T.onChatMessageAgent = () => {
+    if (!kutu.hidden) { rozet.hidden = false; rozet.textContent = "1"; rozet.title = "Yeni mesaj"; }
+  };
+
   window.Tawk_LoadStart = new Date();
   const s = document.createElement("script");
   s.async = true;

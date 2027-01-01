@@ -6,7 +6,7 @@ const AYARLAR = {
   telefon2: "",
   telefon2Ad: "",
   whatsapp: "0 (506) 112 90 34",
-  eposta: "",
+  eposta: "info@temayapiconcept.com",
   adres: "Çınardere Mahallesi, Pelin Sokak No: 1, Pendik / İstanbul",
   saat: "",
   // tawk.to canlı destek (boş bırakılırsa sohbet kapanır)

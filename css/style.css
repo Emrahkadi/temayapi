@@ -394,3 +394,8 @@ body.is-ready .eyebrow.reveal-hero{transition-delay:0s}
 .ornek figcaption{padding-top:12px;font-size:15px}
 .ornek b{display:block;color:var(--ink)}
 @media (max-width:760px){.ornek{grid-template-columns:1fr;gap:26px}}
+.tiles.tiles--2{grid-template-columns:1fr 1fr}
+.tiles--2 .tile{aspect-ratio:3/2}
+.tiles--2 .tile span{font-size:20px}
+@media (max-width:760px){.tiles.tiles--2{grid-template-columns:1fr}}
+@media (min-width:1001px){.product:last-child:nth-child(odd){grid-column:1/-1}}

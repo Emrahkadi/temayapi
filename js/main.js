@@ -163,7 +163,7 @@ if (AYARLAR.tawk) window.addEventListener("load", () => setTimeout(() => {
   };
 
   /* Metinler değişince sürümü artırın: eski metinle açılmış sohbet kaydı tarayıcıdan bir kez silinir */
-  const SURUM = "2";
+  const SURUM = "3";
   try {
     if (localStorage.getItem("destekSurum") !== SURUM) {
       [localStorage, sessionStorage].forEach(d => Object.keys(d).filter(k => k.startsWith("twk_")).forEach(k => d.removeItem(k)));

@@ -162,6 +162,18 @@ if (AYARLAR.tawk) window.addEventListener("load", () => setTimeout(() => {
     if (!kutu.hidden) { rozet.hidden = false; rozet.textContent = "1"; rozet.title = "Yeni mesaj"; }
   };
 
+  /* Metinler değişince sürümü artırın: eski metinle açılmış sohbet kaydı tarayıcıdan bir kez silinir */
+  const SURUM = "2";
+  try {
+    if (localStorage.getItem("destekSurum") !== SURUM) {
+      [localStorage, sessionStorage].forEach(d => Object.keys(d).filter(k => k.startsWith("twk_")).forEach(k => d.removeItem(k)));
+      const alan = location.hostname.replace(/^www\./, "");
+      document.cookie.split("; ").map(c => c.split("=")[0]).filter(c => /^(twk_|TawkConnectionTime)/.test(c)).forEach(c =>
+        ["", "; domain=" + location.hostname, "; domain=." + alan].forEach(d => { document.cookie = c + "=; path=/; max-age=0" + d; }));
+      localStorage.setItem("destekSurum", SURUM);
+    }
+  } catch { /* depolama kapalıysa sohbet yine açılır */ }
+
   window.Tawk_LoadStart = new Date();
   const s = document.createElement("script");
   s.async = true;

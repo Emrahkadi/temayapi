@@ -181,7 +181,7 @@ body.is-ready .eyebrow.reveal-hero{transition-delay:0s}
 @keyframes scrollDot{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
 /* ===== Alt sayfa başlığı ===== */
-.pagehead{position:relative;background:var(--ink) url(../img/kapak.webp) center 60%/cover;color:var(--paper);padding:clamp(150px,18vw,220px) var(--pad) clamp(50px,6vw,80px)}
+.pagehead{position:relative;background:var(--ink) url(../img/baslik.webp) center 60%/cover;color:var(--paper);padding:clamp(150px,18vw,220px) var(--pad) clamp(50px,6vw,80px)}
 .pagehead::before{content:"";position:absolute;inset:0;background:rgba(13,14,16,.68)}
 .pagehead__in{position:relative}
 .pagehead h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,80px);line-height:1.1}

@@ -122,7 +122,7 @@ if (AYARLAR.tawk) window.addEventListener("load", () => setTimeout(() => {
       <button class="destek__kapat" type="button" aria-label="Kapat">&times;</button>
       <small>Tema Yapı Sistemleri</small>
       <h3>Merhaba, hoş geldiniz</h3>
-      <p>Fanus dome, fanus tünel ve diğer sistemlerimiz için size yardımcı olalım.</p>
+      <p>Tema Aura, Tema Panorama ve diğer sistemlerimiz için size yardımcı olalım.</p>
       <button class="destek__sec" type="button" data-konu="fiyat-almak-istiyor">Fiyat almak istiyorum</button>
       <button class="destek__sec" type="button" data-konu="ucretsiz-kesif-istiyor">Ücretsiz keşif istiyorum</button>
       <button class="destek__sec" type="button" data-konu="soru-sormak-istiyor">Bir sorum var</button>
